@@ -1,4 +1,4 @@
-const CACHE = 'portal-3c545189-v21';
+const CACHE = 'portal-3c545189-v23';
 const LOCAL = ["./", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 const REMOTE = ["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"];
 self.addEventListener('install', (e) => {
