@@ -1,4 +1,4 @@
-const CACHE = 'portal-3c545189-v23';
+const CACHE = 'portal-3c545189-v24';
 const LOCAL = ["./", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 const REMOTE = ["https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js", "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"];
 self.addEventListener('install', (e) => {
@@ -17,6 +17,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === self.location.origin && url.pathname.startsWith('/_vercel/')) return;
   const cacheable = url.origin === self.location.origin || ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname);
   if (!cacheable) return;
   const save = (res) => {
